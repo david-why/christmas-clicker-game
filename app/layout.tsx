@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Delius } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const delius = Delius({ // make sure to import from "next/font/google"!
+	subsets: ["latin"],
+	weight: "400", // some fonts aren't variable, so you'll need to figure out what 
+  // weight to use. Google Fonts can tell you this, usually.
+	variable: "--font-delius", // for css
+})
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,7 +22,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${delius.variable} antialiased`}
       >
         {children}
       </body>
